@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Fav Hero ⚔️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101b1b;
+    color: #f5ead7;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.paper {
+    background: #e9dcc0;
+    color: #29251e;
+    padding: 45px 30px;
+    position: relative;
+    box-shadow: 0 0 25px #000;
+    border: 2px solid #a58c66;
+}
+
+.top {
+    text-align: center;
+    border-bottom: 2px dashed #8b7355;
+    padding-bottom: 20px;
+}
+
+.top h1 {
+    font-size: clamp(30px, 6vw, 52px);
+    letter-spacing: 4px;
+    color: #852b25;
+}
+
+.top p {
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.section {
+    margin-top: 35px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.section h2 {
+    color: #852b25;
+    margin-bottom: 15px;
+}
+
+.hero {
+    width: 190px;
+    height: 220px;
+    object-fit: cover;
+    border: 5px solid #f8edda;
+    box-shadow: 4px 5px 12px #665b48;
+    transform: rotate(-3deg);
+    margin: 20px auto;
+    display: block;
+}
+
+.sticker-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.sticker {
+    width: 125px;
+    height: 140px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: 0.3s;
+    filter: drop-shadow(3px 5px 3px #766b59);
+}
+
+.sticker:hover {
+    transform: rotate(8deg) scale(1.12);
+}
+
+.message {
+    display: none;
+    background: #293a35;
+    color: #fff0d9;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px auto;
+    max-width: 400px;
+    animation: appear 0.4s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.letter {
+    text-align: left;
+    line-height: 2;
+    padding: 20px;
+    background: #f3e8d2;
+    border: 1px dashed #9b7953;
+    margin-top: 20px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #852b25;
+    font-style: italic;
+}
+
+button {
+    background: #852b25;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #54201c;
+}
+
+@media(max-width: 600px) {
+    .container {
+        margin: 15px;
+        padding: 5px;
+    }
+
+    .paper {
+        padding: 30px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="paper">
+
+    <div class="top">
+        <p>✦ A LITTLE SOMETHING FOR YOU ✦</p>
+        <h1>MY FAV HERO</h1>
+        <p>Not all heroes wear capes...</p>
+    </div>
+
+    <div class="section">
+        <h2>THE MAIN CHARACTER ⚔️</h2>
+
+        <img src="assets/ichigo.webp"
+             class="hero"
+             alt="Ichigo">
+
+        <p>
+            Strong, stubborn, a little chaotic
+            and undoubtedly iconic.
+        </p>
+
+        <p><b>ICHIGO KUROSAKI.</b></p>
+    </div>
+
+    <div class="section">
+        <h2>THE STICKER COLLECTION ✦</h2>
+        <p>Click on the little characters!</p>
+
+        <div class="sticker-area">
+
+            <img src="assets/ichigo-party.webp"
+                 class="sticker"
+                 onclick="showMessage('ichigoMsg')"
+                 alt="Ichigo sticker">
+
+            <img src="assets/officer-salute.webp"
+                 class="sticker"
+                 onclick="showMessage('officerMsg')"
+                 alt="Officer sticker">
+
+            <img src="assets/spidey-cute.webp"
+                 class="sticker"
+                 onclick="showMessage('spideyMsg')"
+                 alt="Spider-Man sticker">
+
+            <img src="assets/spidey-flowers.webp"
+                 class="sticker"
+                 onclick="showMessage('flowerMsg')"
+                 alt="Spider-Man flowers">
+
+            <img src="assets/officer-medal.webp"
+                 class="sticker"
+                 onclick="showMessage('medalMsg')"
+                 alt="Officer medal">
+
+            <img src="assets/spidey-art.webp"
+                 class="sticker"
+                 onclick="showMessage('artMsg')"
+                 alt="Spider-Man art">
+
+            <img src="assets/spidey-santa.webp"
+                 class="sticker"
+                 onclick="showMessage('santaMsg')"
+                 alt="Spider-Man Santa">
+        </div>
+
+        <div id="ichigoMsg" class="message">
+            Even your favourite hero approves of you. ⚔️
+        </div>
+
+        <div id="officerMsg" class="message">
+            ATTENTION! Someone's being appreciated today. 🫡
+        </div>
+
+        <div id="spideyMsg" class="message">
+            Your friendly neighbourhood reminder: you're awesome! 🕷️
+        </div>
+
+        <div id="flowerMsg" class="message">
+            A little bouquet for a certified legend. 💐
+        </div>
+
+        <div id="medalMsg" class="message">
+            Medal awarded for being ridiculously cool. 🏅
+        </div>
+
+        <div id="artMsg" class="message">
+            Artist approved. Masterpiece detected. 🎨
+        </div>
+
+        <div id="santaMsg" class="message">
+            Santa checked his list. You're still chaotic. 🎅
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>A LITTLE LETTER 💌</h2>
+
+        <div class="letter">
+            Hey you!
+
+            <br><br>
+
+            Just wanted to remind you that you're
+            one of those rare people who make
+            ordinary days a little more interesting.
+
+            <br><br>
+
+            Keep drawing, keep playing your guitar,
+            keep being your wonderfully chaotic self.
+
+            <br><br>
+
+            And never forget that someone out
+            there is always rooting for you.
+
+            <br><br>
+
+            Don't let the world make you forget
+            how amazing your own little universe is.
+
+            <br><br>
+
+            Keep being YOU.
+
+            <br><br>
+
+            <b>— your 🐸🍑</b>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>26 JANUARY 🇮🇳</h2>
+
+        <p>
+            A little salute to courage, strength
+            and everything that makes our country special.
+        </p>
+
+        <p>JAI HIND! 🇮🇳</p>
+    </div>
+
+    <div class="footer">
+        <p>Made with a little chaos & lots of thought.</p>
+        <p>✦ END OF TRANSMISSION ✦</p>
+    </div>
+
+</div>
+</div>
+
+<script>
+function showMessage(id) {
+
+    const messages = document.querySelectorAll('.message');
+
+    messages.forEach(message => {
+        message.style.display = 'none';
+    });
+
+    const selected = document.getElementById(id);
+
+    selected.style.display = 'block';
+
+    selected.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest'
+    });
+}
+</script>
+
+</body>
+</html>
